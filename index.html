@@ -1,419 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexander Zahrer</title>
-    <!-- Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* --- 1. Clean Variables --- */
-        :root {
-            --accent-color: #802929; /* Dark Red */
-            --accent-light: #e8d5d5;
-            --text-main: #2c2c2c;
-            --text-light: #666;
-            --bg-body: #ffffff;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Alexander Zahrer — research interests, preprints and seminar notes in higher algebra, higher category theory, derived algebraic geometry and stable homotopy theory.">
+<title>Alexander Zahrer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;-webkit-text-size-adjust:100%;color:#282522;background:#fffefa;font:17px/1.53 Georgia,serif}
+header{background:#c9cdd2}
+video{pointer-events:none;display:block;width:100%;height:auto;aspect-ratio:5 / 2;object-fit:cover;object-position:50% 34%}
+main{width:min(710px,87%);margin:clamp(32px,5.5vh,60px) auto 60px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Baskerville,"Iowan Old Style",Georgia,serif;font-weight:400;line-height:1.16;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4vw,43px);margin-bottom:5px}
+h2{font-size:25px;margin-bottom:10px}
+a{overflow-wrap:anywhere;color:#234568;text-decoration:none}
+a:hover,.email:hover,summary:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.intro{display:flow-root;padding-bottom:29px;border-bottom:1px solid #e7e2db}
+img{float:right;width:138px;height:auto;margin:0 0 0 40px}
+.intro p{margin-top:17px;text-wrap:pretty}
+.email{background:none;border:0;padding:0;color:#234568;cursor:pointer;text-align:left;user-select:text}
+.email,small,.resources{font:15px/1.6 "Helvetica Neue",Arial,sans-serif}
+section{margin-top:27px}
+.paper{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+small{font-size:14px;color:#68635e}
+small a{margin-left:14px}
+details{margin-top:6px}
+summary{cursor:pointer;list-style:none;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";display:inline-block;width:6px;height:6px;margin:0 3px 4px 11px;border:solid #687e95;border-width:0 1px 1px 0;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:1px}
+.resources{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 14px;color:#67615a}
 
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: 'Lato', sans-serif;
-            line-height: 1.7;
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-body);
-        }
-
-        a {
-            color: var(--accent-color);
-            text-decoration: none;
-            transition: opacity 0.2s ease;
-        }
-
-        a:hover {
-            opacity: 0.8;
-            text-decoration: underline;
-        }
-
-        /* --- 2. Minimalist Header (Purely Decorative) --- */
-        header {
-            position: relative;
-            height: 300px; /* Increased from 200px */
-            width: 100%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f4f4f4;
-        }
-
-        .header-media {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.9;
-            z-index: 0;
-        }
-
-        .header-media video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .header-media img.fallback {
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            display: none;
-        }
-
-        /* Light overlay just to soften the video */
-        .header-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255, 255, 255, 0.1); 
-            z-index: 1;
-        }
-
-        /* --- 3. Layout --- */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem;
-        }
-
-        /* New Title Section Styles */
-        .title-section {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid #eee;
-        }
-
-        .title-section h1 {
-            font-size: 2.8rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-            margin: 0 0 0.5rem 0;
-            color: #111;
-        }
-
-        .title-section p {
-            font-size: 1.1rem;
-            font-weight: 300;
-            margin: 0;
-            color: var(--text-light);
-        }
-
-        section {
-            margin-bottom: 4rem;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            color: #111;
-            font-weight: 400;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 0.5rem;
-            margin-bottom: 2rem;
-            display: block;
-        }
-
-        /* --- 4. About Section (Clean) --- */
-        .about-layout {
-            display: flex;
-            gap: 3rem;
-            align-items: flex-start;
-        }
-
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-text p {
-            margin-top: 0;
-            color: #444;
-        }
-
-        .interest-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 1rem;
-        }
-
-        .interest-list li {
-            margin-bottom: 0.5rem;
-            padding-left: 1rem;
-            border-left: 2px solid var(--accent-light);
-        }
-
-        .interest-list li a {
-            color: var(--text-main);
-            font-weight: 400;
-        }
-        
-        .interest-list li a:hover {
-            color: var(--accent-color);
-        }
-
-        .profile-pic {
-            width: 160px;
-            height: 160px;
-            flex-shrink: 0;
-        }
-
-        .profile-pic img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 4px;
-            object-position: 50% 40%; 
-            transform: scale(1.1);
-        }
-
-        /* --- 5. Seminar List (Clean) --- */
-        .seminar-item {
-            margin-bottom: 2.5rem;
-            padding-left: 0;
-        }
-
-        .seminar-title {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: #111;
-        }
-        
-        .seminar-title strong {
-            color: var(--accent-color);
-            font-weight: 600;
-        }
-
-        .seminar-desc {
-            color: var(--text-light);
-            margin: 0;
-        }
-
-        details {
-            margin-top: 0.8rem;
-        }
-
-        summary {
-            cursor: pointer;
-            font-size: 0.9rem;
-            color: var(--accent-color);
-            list-style: none;
-            display: inline-block;
-            border-bottom: 1px dotted transparent;
-        }
-
-        summary:hover {
-            border-bottom-color: var(--accent-color);
-        }
-
-        summary::-webkit-details-marker { display: none; }
-
-        details[open] summary {
-            margin-bottom: 0.5rem;
-            color: #444;
-        }
-        
-        .details-content {
-            padding-left: 1rem;
-            border-left: 1px solid #eee;
-            margin-left: 0.2rem;
-        }
-
-        .details-content p {
-            margin: 0.5rem 0;
-            font-size: 0.95rem;
-            color: #555;
-        }
-
-        .details-content i {
-            margin-right: 8px;
-            color: #999;
-            font-size: 0.85rem;
-        }
-
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 2rem 0;
-            color: #999;
-            font-size: 0.85rem;
-            border-top: 1px solid #f9f9f9;
-        }
-
-        /* --- Mobile --- */
-        @media (max-width: 700px) {
-            .about-layout {
-                flex-direction: column-reverse;
-                gap: 1.5rem;
-            }
-            .profile-pic {
-                width: 100px;
-                height: 100px;
-                margin-bottom: 1rem;
-                margin-left: auto;  /* Added to center */
-                margin-right: auto; /* Added to center */
-            }
-            .title-section h1 {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
-</head>
-
+:focus-visible{outline:2px solid #234568;outline-offset:3px}
+small{white-space:nowrap}
+@media (max-width:760px), (pointer:coarse){
+  .paper{gap:0 16px}
+  .email,small a,summary,.resources a{display:inline-flex;align-items:center;min-height:44px}
+  small a{min-width:44px;justify-content:center;margin-left:10px}
+  summary{display:flex;max-width:100%}
+  summary:after{flex:none}
+  .resources{gap:0 16px;margin-top:0}
+  details{margin-top:0}
+}
+@media (max-width:760px){
+  video{aspect-ratio:16 / 9}
+  main{width:89%;margin:clamp(22px,6vw,36px) auto 48px}
+  img{width:22%;max-width:112px;margin:2px 0 10px 12px}
+  h1{font-size:clamp(26px,7.3vw,36px);margin-bottom:0}
+  .intro p{clear:both;margin-top:10px}
+  .intro{padding-bottom:22px}
+  .email{font-size:clamp(14px,3.8vw,15px);overflow-wrap:anywhere}
+  section{margin-top:22px}
+  h2{margin-bottom:8px}
+  .paper{flex-direction:column}
+  .paper small{display:flex;align-items:center}
+  .resources{flex-direction:column;align-items:flex-start;margin-left:12px}
+  .resources a{max-width:100%;display:flex}
+}
+@media (max-width:350px){
+  img{width:19%;margin-left:8px}
+  .email{clear:both;display:flex}
+}
+</style></head>
 <body>
+<header>
+<!-- Adapted from Sururi Ballıdağ, https://www.pexels.com/video/snowfall-over-historic-city-buildings-35472176/ under the Pexels License. -->
+<video autoplay muted playsinline loop preload="metadata" disablepictureinpicture
+       poster="assets/snow.webp" aria-label="Snow falling over domes and historic buildings">
+  <source src="assets/snow-mobile.mp4" media="(max-width: 760px), (max-width: 960px) and (pointer: coarse)" type="video/mp4">
+  <source src="assets/snow.mp4" type="video/mp4">
+</video>
+</header>
+<main>
+<div class="intro">
+<img src="assets/alexander.webp" width="414" height="436" decoding="async" alt="Alexander Zahrer">
+<h1>Alexander Zahrer</h1>
+<button class="email" type="button" title="Write an email">alexander.zahrer (at) proton.me</button>
+<p>I am interested in higher algebra, higher category theory, derived algebraic geometry and stable homotopy theory.</p>
+</div>
+<section>
+<h2>Preprints</h2>
+<div class="paper">
+<span>The grouplike part of a stable oriented category</span>
+<small>2026 <a href="https://arxiv.org/abs/2612.23500" target="_blank" rel="noopener">arXiv</a> <a href="https://arxiv.org/pdf/2612.23500" target="_blank" rel="noopener">PDF</a></small>
+</div>
+</section>
+<section>
+<h2>Seminars &amp; notes</h2>
+<details><summary>Gray Reading</summary><div class="resources"><a href="https://drive.google.com/file/d/1d4Ieu2Ecmln3KaB-M0l5Z82I9pNo-Zmz/view?usp=sharing">Outline</a><a href="https://arxiv.org/abs/2505.22640">On the Categorification of Homology</a><a href="https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf">Higher Category Theory and Geometry</a></div></details>
+<details><summary>Derived Seminar</summary><div class="resources"><span>April 2025 – March 2026</span><a href="https://drive.google.com/drive/folders/1BDolaQUMEHms55K6jtY2KzFkfPwOLBhd?usp=sharing">My talk notes</a><a href="https://drive.google.com/file/d/1z1PQD_pOqb_7V5DYDxXum6kQakXRumav/view?usp=drive_link">Outline</a><a href="https://people.mpim-bonn.mpg.de/gaitsgde/Book/">Book</a></div></details>
+<details><summary>Synthetic Seminar</summary><div class="resources"><span>October 2024 – March 2025</span><a href="https://drive.google.com/file/d/1lKaq7watGGl3xvjqw9qHjm6SDPFJ2-0o/view?usp=sharing">Formalization of Higher Categories</a></div></details>
+</section>
+</main>
+<script>
+const contact = document.querySelector('.email');
+contact.addEventListener('click', () => {
+  window.location.href = 'mailto:' + contact.textContent.replace(' (at) ', '@');
+});
 
-    <header>
-        <div class="header-media">
-            <video autoplay muted loop playsinline webkit-playsinline poster="vienna-screenshot.jpg">
-                <source src="vienna (1) (1).mp4" type="video/mp4">
-            </video>
-            <img class="fallback" src="https://images.unsplash.com/photo-1516550893723-fa498343dd45?q=80&w=2070&auto=format&fit=crop" alt="Vienna">
-        </div>
-        <div class="header-overlay"></div>
-    </header>
-
-    <div class="container">
-        
-        <!-- Name & Email moved here -->
-        <div class="title-section">
-            <h1>Alexander Zahrer</h1>
-            <p>alexander.zahrer(at)proton.me</p>
-        </div>
-        
-        <!-- About Section -->
-        <section>
-            <h2>About Me</h2>
-            <div class="about-layout">
-                <div class="about-text">
-                    <p>My mathematical interests revolve around the following subjects:</p>
-                    <ul class="interest-list">
-                        <li><a href="https://ncatlab.org/nlab/show/higher+category+theory">Higher Category Theory</a></li>
-                        <li><a href="https://ncatlab.org/nlab/show/higher+algebra">Higher Algebra</a></li>
-                        <li><a href="https://ncatlab.org/nlab/show/derived+algebraic+geometry">Derived Algebraic Geometry</a></li>
-                        <li><a href="https://ncatlab.org/nlab/show/functorial+quantum+field+theory">Functorial Field Theories</a></li>
-                    </ul>
-                </div>
-                
-                <div class="profile-pic">
-                    <img src="IMG_20220521_133210_1_1.jpg" 
-                         alt="Alexander Zahrer"
-                         onerror="this.src='https://ui-avatars.com/api/?name=Alexander+Zahrer&background=eee&color=333&size=200'">
-                </div>
-            </div>
-        </section>
-
-        <!-- Seminars Section -->
-        <section>
-            <h2>Seminars</h2>
-            <p style="margin-bottom: 2rem; color: #555;">
-                Seminars I was involved in organizing:
-            </p>
-            
-            <div class="seminar-item">
-                <div class="seminar-title">
-                    <strong>Synthetic Seminar:</strong> (October 2024 - March 2025)
-                </div>
-                <p class="seminar-desc">
-                    A reading seminar focused on the upcoming book 
-                    <a href="https://drive.google.com/file/d/1lKaq7watGGl3xvjqw9qHjm6SDPFJ2-0o/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                        Formalization of Higher Categories
-                    </a>.
-                </p>
-            </div>
-
-            <div class="seminar-item">
-                <div class="seminar-title">
-                    <strong>Derived Seminar:</strong> (April 2025 - March 2026)
-                </div>
-                <p class="seminar-desc">
-                    A seminar following the book 
-                    <a href="https://people.mpim-bonn.mpg.de/gaitsgde/Book/" target="_blank" rel="noopener noreferrer">
-                        A Study in Derived Algebraic Geometry
-                    </a>.
-                </p>
-                <details>
-                    <summary>See more</summary>
-                    <div class="details-content">
-                        <p style="font-style: italic; color: #777; margin-bottom: 0.8rem;">
-                            Here you will find notes on talks I gave regarding the seminar thus far :)
-                        </p>
-                        <p>
-                            <i class="far fa-folder"></i>
-                            <a href="https://drive.google.com/drive/folders/1BDolaQUMEHms55K6jtY2KzFkfPwOLBhd?usp=sharing" target="_blank" rel="noopener noreferrer">Link to notes</a>
-                        </p>
-                        <p>
-                            <i class="far fa-file-pdf"></i>
-                            <a href="https://drive.google.com/file/d/1z1PQD_pOqb_7V5DYDxXum6kQakXRumav/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Link to seminar outline</a>
-                        </p>
-                        <p style="margin-top: 1rem; font-size: 0.9rem; color: #777;">
-                            If you are interested in joining our Discord server and participating in the seminar, do not hesitate to contact me via mail.
-                        </p>
-                    </div>
-                </details>
-            </div>
-
-            <div class="seminar-item">
-                <div class="seminar-title">
-                    <strong>Gray Reading:</strong>
-                </div>
-                <p class="seminar-desc">
-                    A smaller gathering where we talk about categorical spectra, Gestalten, Gray categories, and categorical homology.
-                </p>
-                <details>
-                    <summary>See more</summary>
-                    <div class="details-content">
-                        <p>
-                            <i class="far fa-file-alt"></i>
-                            <a href="https://drive.google.com/file/d/1d4Ieu2Ecmln3KaB-M0l5Z82I9pNo-Zmz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Outline</a>
-                        </p>
-                        <p>
-                            <i class="far fa-file-alt"></i>
-                            <a href="https://arxiv.org/abs/2505.22640" target="_blank" rel="noopener noreferrer">On the Categorification of Homology (arXiv:2505.22640)</a>
-                        </p>
-                        <p>
-                            <i class="far fa-file-alt"></i>
-                            <a href="https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf" target="_blank" rel="noopener noreferrer">Higher Category Theory and Geometry</a>
-                        </p>
-                        
-                    </div>
-                </details>
-            </div>
-
-        </section>
-
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const video = document.querySelector('header video');
-            const fallbackImg = document.querySelector('.header-media img.fallback');
-            
-            if(video) {
-                video.addEventListener('error', function() {
-                    video.style.display = 'none';
-                    fallbackImg.style.display = 'block';
-                }, true);
-                
-                video.play().catch(e => {
-                    video.style.display = 'none';
-                    fallbackImg.style.display = 'block';
-                });
-            }
-        });
-    </script>
+const film = document.querySelector('video');
+film.muted = true;
+function resume() {
+  if (!document.hidden && film.paused) film.play().catch(() => {});
+}
+document.addEventListener('visibilitychange', resume);
+window.addEventListener('pageshow', resume);
+document.addEventListener('pointerdown', resume, {passive:true});
+document.addEventListener('keydown', resume);
+resume();
+</script>
     <!-- Cloudflare Web Analytics: statistics are available in the private dashboard. -->
     <script>
         (() => {
