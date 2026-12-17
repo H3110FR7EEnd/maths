@@ -17,8 +17,11 @@ h1{font-size:clamp(32px,4vw,43px);margin-bottom:5px}
 h2{font-size:25px;margin-bottom:10px}
 a{overflow-wrap:anywhere;color:#234568;text-decoration:none}
 a:hover,.email:hover,summary:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.intro{display:flow-root;padding-bottom:29px;border-bottom:1px solid #e7e2db}
-img{float:right;width:138px;height:auto;margin:0 0 0 40px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:36px;grid-template-rows:auto auto auto;align-content:center;padding-bottom:29px;border-bottom:1px solid #e7e2db}
+.intro img{grid-area:1/2/4/3;width:100%;height:auto;align-self:center}
+.intro h1{align-self:end}
+.intro .email{justify-self:start}
+.intro p{align-self:start}
 .intro p{margin-top:17px;text-wrap:pretty}
 .email{background:none;border:0;padding:0;color:#234568;cursor:pointer;text-align:left;user-select:text}
 .email,small,.resources{font:15px/1.6 "Helvetica Neue",Arial,sans-serif}
@@ -47,9 +50,12 @@ small{white-space:nowrap}
 @media (max-width:760px){
   video{aspect-ratio:16 / 9}
   main{width:89%;margin:clamp(22px,6vw,36px) auto 48px}
-  img{width:22%;max-width:112px;margin:2px 0 10px 12px}
+  .intro{grid-template-columns:minmax(0,1fr) min(35%,182px);column-gap:12px}
+  .intro img{grid-area:1/2/3/3}
+  .intro .email{align-self:start}
+  .intro p{grid-column:1/-1}
   h1{font-size:clamp(26px,7.3vw,36px);margin-bottom:0}
-  .intro p{clear:both;margin-top:10px}
+  .intro p{margin-top:16px}
   .intro{padding-bottom:22px}
   .email{font-size:clamp(14px,3.8vw,15px);overflow-wrap:anywhere}
   section{margin-top:22px}
@@ -59,9 +65,12 @@ small{white-space:nowrap}
   .resources{flex-direction:column;align-items:flex-start;margin-left:12px}
   .resources a{max-width:100%;display:flex}
 }
+@media (max-width:370px){
+  .email{font-size:clamp(13px,3.8vw,14px);letter-spacing:-.01em}
+}
 @media (max-width:350px){
-  img{width:19%;margin-left:8px}
-  .email{clear:both;display:flex}
+  .intro{grid-template-columns:minmax(0,1fr) 30%;column-gap:8px}
+  h1{font-size:clamp(23px,7.3vw,26px)}
 }
 </style></head>
 <body>
@@ -75,7 +84,7 @@ small{white-space:nowrap}
 </header>
 <main>
 <div class="intro">
-<img src="assets/alexander.webp" width="414" height="436" decoding="async" alt="Alexander Zahrer">
+<img src="assets/alexander.webp" srcset="assets/alexander.webp 414w, assets/portrait-664.jpg 664w" sizes="(max-width: 760px) 32vw, 220px" width="414" height="436" decoding="async" alt="Alexander Zahrer">
 <h1>Alexander Zahrer</h1>
 <button class="email" type="button" title="Write an email">alexander.zahrer (at) proton.me</button>
 <p>I am interested in higher algebra, higher category theory, derived algebraic geometry and stable homotopy theory.</p>
@@ -102,6 +111,20 @@ contact.addEventListener('click', () => {
 
 const film = document.querySelector('video');
 film.muted = true;
+
+// The browser picks a video source on load. Recheck when switching layouts.
+const mobileSource = film.querySelector('source[media]');
+const mobileLayout = window.matchMedia(mobileSource.media);
+let sourceTimer;
+mobileLayout.addEventListener('change', () => {
+  clearTimeout(sourceTimer);
+  sourceTimer = setTimeout(() => {
+    const source = mobileLayout.matches ? mobileSource : film.querySelector('source:not([media])');
+    if (film.currentSrc === source.src) return;
+    film.load();
+    resume();
+  }, 180);
+});
 function resume() {
   if (!document.hidden && film.paused) film.play().catch(() => {});
 }
