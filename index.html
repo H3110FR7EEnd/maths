@@ -12,8 +12,8 @@
     <style>
         /* --- 1. Clean Variables --- */
         :root {
-            --accent-color: #802929; /* Dark Red */
-            --accent-light: #e8d5d5;
+            --accent-color: #234568; /* Dark blue */
+            --accent-light: #d4e0ea;
             --text-main: #2c2c2c;
             --text-light: #666;
             --bg-body: #ffffff;
@@ -63,16 +63,15 @@
             z-index: 0;
         }
 
-        .header-media video {
+        .header-media video,
+        .header-media img.fallback {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: 50% 22.222%;
         }
-        
+
         .header-media img.fallback {
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
             display: none;
         }
 
@@ -154,15 +153,6 @@
             margin-bottom: 0.5rem;
             padding-left: 1rem;
             border-left: 2px solid var(--accent-light);
-        }
-
-        .interest-list li a {
-            color: var(--text-main);
-            font-weight: 400;
-        }
-        
-        .interest-list li a:hover {
-            color: var(--accent-color);
         }
 
         .profile-pic {
@@ -300,10 +290,12 @@
 
     <header>
         <div class="header-media">
-            <video autoplay muted loop playsinline webkit-playsinline poster="vienna-screenshot.jpg">
-                <source src="vienna (1) (1).mp4" type="video/mp4">
+            <!-- Adapted from sascha Mayer, https://www.pexels.com/video/drone-footage-of-snow-capped-mountains-10905810/ (Pexels License). -->
+            <video autoplay muted loop playsinline webkit-playsinline poster="mountains.jpg" aria-hidden="true">
+                <source media="(max-width: 700px)" src="mountains-mobile.mp4" type="video/mp4">
+                <source src="mountains-desktop.mp4" type="video/mp4">
             </video>
-            <img class="fallback" src="https://images.unsplash.com/photo-1516550893723-fa498343dd45?q=80&w=2070&auto=format&fit=crop" alt="Vienna">
+            <img class="fallback" src="mountains.jpg" alt="">
         </div>
         <div class="header-overlay"></div>
     </header>
@@ -432,18 +424,27 @@
         document.addEventListener('DOMContentLoaded', function() {
             const video = document.querySelector('header video');
             const fallbackImg = document.querySelector('.header-media img.fallback');
-            
-            if(video) {
-                video.addEventListener('error', function() {
-                    video.style.display = 'none';
-                    fallbackImg.style.display = 'block';
-                }, true);
-                
-                video.play().catch(e => {
-                    video.style.display = 'none';
-                    fallbackImg.style.display = 'block';
+            const mobile = window.matchMedia(video.querySelector('source').media);
+
+            function showPoster() {
+                video.style.display = 'none';
+                fallbackImg.style.display = 'block';
+            }
+
+            function playBanner() {
+                video.style.display = '';
+                fallbackImg.style.display = '';
+                video.play().catch(error => {
+                    if (error.name !== 'AbortError') showPoster();
                 });
             }
+
+            video.addEventListener('error', showPoster);
+            mobile.addEventListener('change', () => {
+                video.load();
+                playBanner();
+            });
+            playBanner();
         });
     </script>
     <!-- Cloudflare Web Analytics: statistics are available in the private dashboard. -->
